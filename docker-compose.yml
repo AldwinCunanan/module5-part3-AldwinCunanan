@@ -1,0 +1,54 @@
+services:
+  # 1. MongoDB database service
+  mongo:
+    image: mongo:6
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Python/Flask banking backend microservice
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    #ports:
+     # - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/bank_app
+      - SECRET_KEY=supersecretkey
+    depends_on:
+      - mongo
+
+  # 3. JavaScript transactions microservice
+  transactions:
+    build:
+      context: ./transactions
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/bank_app
+      - PORT=4000
+    depends_on:
+      - mongo
+
+  # 4. Frontend static files service
+  studentportfolio:
+    build: ./studentportfolio
+
+  # 5. Dedicated Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"  # Main entry point for all traffic
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./studentportfolio:/usr/share/nginx/html:ro
+    depends_on:
+      - mongo
+      - backend
+      - transactions
+      - studentportfolio
+
+volumes:
+  mongo_data:
