@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: studentportfolio
-          image: studentportfolio:latest
+          image: ghcr.io/aldwincunanan/studentportfolio:sha-e5826b1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

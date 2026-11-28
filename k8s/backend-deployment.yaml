@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: backend:latest
+          image: ghcr.io/aldwincunanan/backend:sha-e5826b1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

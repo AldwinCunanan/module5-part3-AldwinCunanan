@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: transactions
-          image: transactions:latest
+          image: ghcr.io/aldwincunanan/transactions:sha-e5826b1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
